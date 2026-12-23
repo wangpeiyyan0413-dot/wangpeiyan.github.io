@@ -72,7 +72,7 @@ def export(src, dest):
     if src.suffix == '.mp4':
         width, rate = MEDIA[src.name]
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(src),
-                        '-map', '0:v:0', '-map', '0:a:0', '-map_metadata', '-1',
+                        '-map', '0:v:0', '-map', '0:a:0', '-map_metadata:g', '-1', '-map_chapters', '0',
                         '-vf', f'fps=30,scale={width}:-2', '-c:v', 'libx264',
                         '-threads', '6', '-preset', 'veryfast', '-b:v', f'{rate}k',
                         '-maxrate', f'{2*rate}k', '-bufsize', f'{3*rate}k',
